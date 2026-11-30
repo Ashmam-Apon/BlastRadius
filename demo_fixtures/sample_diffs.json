@@ -1,8 +1,8 @@
 {
-  "pricing/discounts.py::resolve_tier_discount": {
-    "callee_id": "pricing/discounts.py::resolve_tier_discount",
-    "before_code": "def resolve_tier_discount(tier: str) -> dict[str, float | str]:\n    tiers = {\"vip\": 0.2, \"member\": 0.1}\n    if tier not in tiers:\n        return {\"rate\": 0.0, \"label\": \"STANDARD\"}\n    return {\"rate\": tiers[tier], \"label\": tier.upper()}",
-    "after_code": "def resolve_tier_discount(tier: str) -> dict[str, float | str] | None:\n    tiers = {\"vip\": 0.2, \"member\": 0.1}\n    if tier not in tiers:\n        return None\n    return {\"rate\": tiers[tier], \"label\": tier.upper()}",
-    "unified_diff": "--- a/pricing/discounts.py::resolve_tier_discount\n+++ b/pricing/discounts.py::resolve_tier_discount\n@@ -1,5 +1,5 @@\n-def resolve_tier_discount(tier: str) -> dict[str, float | str]:\n+def resolve_tier_discount(tier: str) -> dict[str, float | str] | None:\n     tiers = {\"vip\": 0.2, \"member\": 0.1}\n     if tier not in tiers:\n-        return {\"rate\": 0.0, \"label\": \"STANDARD\"}\n+        return None\n     return {\"rate\": tiers[tier], \"label\": tier.upper()}"
+  "client/http.py::decode_json_body": {
+    "callee_id": "client/http.py::decode_json_body",
+    "before_code": "def decode_json_body(response: HttpResponse) -> dict[str, Any]:\n    if response.status_code == 204 or not response.content:\n        return {}\n    return json.loads(response.content)",
+    "after_code": "def decode_json_body(response: HttpResponse) -> dict[str, Any] | None:\n    if response.status_code == 204 or not response.content:\n        return None\n    return json.loads(response.content)",
+    "unified_diff": "--- a/client/http.py::decode_json_body\n+++ b/client/http.py::decode_json_body\n@@ -1,4 +1,4 @@\n-def decode_json_body(response: HttpResponse) -> dict[str, Any]:\n+def decode_json_body(response: HttpResponse) -> dict[str, Any] | None:\n     if response.status_code == 204 or not response.content:\n-        return {}\n+        return None\n     return json.loads(response.content)"
   }
 }

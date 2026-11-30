@@ -26,74 +26,67 @@ interface SymbolCardData extends Record<string, unknown> {
   isSelected: boolean;
 }
 
-const STATUS_COLORS: Record<
-  VerificationStatus,
-  { stroke: string; badge: string; border: string; label: string }
-> = {
-  verified_regression: {
-    stroke: "#ef4444",
-    badge: "bg-red-500/20 text-red-300 border-red-500/40",
-    border: "border-red-500/70 shadow-red-950/50",
-    label: "VERIFIED REGRESSION",
-  },
-  unverified_hypothesis: {
-    stroke: "#f59e0b",
-    badge: "bg-amber-500/20 text-amber-300 border-amber-500/40",
-    border: "border-amber-500/60 shadow-amber-950/40",
-    label: "UNVERIFIED",
-  },
-  safe_caller: {
-    stroke: "#10b981",
-    badge: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-    border: "border-emerald-500/50 shadow-emerald-950/30",
-    label: "SAFE CALLER",
-  },
+const STATUS_DOT_COLOR: Record<VerificationStatus, string> = {
+  verified_regression: "#DC2626",
+  unverified_hypothesis: "#D97706",
+  safe_caller: "#6B7280",
+};
+
+const STATUS_LABELS: Record<VerificationStatus, string> = {
+  verified_regression: "Verified",
+  unverified_hypothesis: "Unverified",
+  safe_caller: "Safe",
 };
 
 function SymbolCardNode({ data }: NodeProps<Node<SymbolCardData>>) {
   const { symbol, status, hopDistance, isSelected } = data;
-  const style = status ? STATUS_COLORS[status] : null;
+  const dotColor = status ? STATUS_DOT_COLOR[status] : "#71717a";
 
   return (
     <div
       className={[
-        "w-64 rounded-lg border bg-slate-900/95 px-3.5 py-2.5 shadow-lg transition-all",
-        symbol.is_modified
-          ? "border-violet-400 ring-2 ring-violet-500/30"
-          : style
-            ? style.border
-            : "border-slate-700",
-        isSelected ? "ring-2 ring-sky-400" : "",
+        "w-64 rounded-md border bg-[#0d1117] px-3 py-2.5 transition-colors",
+        isSelected
+          ? "border-zinc-300"
+          : symbol.is_modified
+            ? "border-zinc-500"
+            : "border-zinc-800 hover:border-zinc-700",
       ].join(" ")}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!h-2.5 !w-2.5 !border-slate-900 !bg-slate-400"
+        className="!h-2 !w-2 !border-zinc-950 !bg-zinc-500"
       />
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-mono text-xs font-semibold text-slate-100">
-          {symbol.name}
-        </span>
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            className="h-2 w-2 shrink-0 rounded-full"
+            style={{
+              backgroundColor: symbol.is_modified ? "#f4f4f5" : dotColor,
+            }}
+          />
+          <span className="truncate font-mono text-xs font-medium text-zinc-100">
+            {symbol.name}
+          </span>
+        </div>
         {symbol.is_modified ? (
-          <span className="shrink-0 rounded border border-violet-400/50 bg-violet-500/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-200">
+          <span className="shrink-0 rounded-md border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
             Modified
           </span>
-        ) : style ? (
-          <span
-            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${style.badge}`}
-          >
-            {hopDistance ? `${hopDistance}-hop` : style.label}
+        ) : status ? (
+          <span className="shrink-0 rounded-md border border-zinc-800 bg-zinc-900/80 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+            {hopDistance ? `${hopDistance}-hop` : STATUS_LABELS[status]}
           </span>
         ) : null}
       </div>
-      <div className="mt-1 truncate font-mono text-[11px] text-slate-400">
+      <div className="mt-1 truncate pl-4 font-mono text-[11px] text-zinc-500">
         {symbol.file_path}:{symbol.start_line}
       </div>
       <Handle
         type="source"
         position={Position.Right}
-        className="!h-2.5 !w-2.5 !border-slate-900 !bg-slate-400"
+        className="!h-2 !w-2 !border-zinc-950 !bg-zinc-500"
       />
     </div>
   );
@@ -141,9 +134,12 @@ export function BlastGraph({
     }
 
     const selectedResult = report.results.find((r) => r.pair_id === selectedPairId);
+    const ROW_SPACING = 155;
+    const maxRows = Math.max(colHop2.length, colHop1.length, colModified.length, 1);
 
-    const makeColumn = (items: SymbolNode[], x: number): Node<SymbolCardData>[] =>
-      items.map((sym, idx) => {
+    const makeColumn = (items: SymbolNode[], x: number): Node<SymbolCardData>[] => {
+      const colOffset = ((maxRows - items.length) * ROW_SPACING) / 2;
+      return items.map((sym, idx) => {
         const res = resultByCaller.get(sym.symbol_id);
         const isSelected =
           selectedResult?.caller_id === sym.symbol_id ||
@@ -151,7 +147,7 @@ export function BlastGraph({
         return {
           id: sym.symbol_id,
           type: "symbolCard",
-          position: { x, y: idx * 125 + 40 },
+          position: { x, y: colOffset + idx * ROW_SPACING + 40 },
           data: {
             symbol: sym,
             status: res?.status,
@@ -160,19 +156,19 @@ export function BlastGraph({
           },
         };
       });
+    };
 
-    // Left-to-right call chain: 2-hop callers -> 1-hop callers -> modified callee.
     const hasHop2 = colHop2.length > 0;
     const nodes: Node<SymbolCardData>[] = [
       ...makeColumn(colHop2, 40),
-      ...makeColumn(colHop1, hasHop2 ? 360 : 80),
-      ...makeColumn(colModified, hasHop2 ? 680 : 400),
+      ...makeColumn(colHop1, hasHop2 ? 390 : 80),
+      ...makeColumn(colModified, hasHop2 ? 750 : 440),
     ];
 
     const edges: Edge[] = report.edges.map((edge) => {
       const res = resultByCaller.get(edge.caller_id);
       const status: VerificationStatus = res?.status ?? "unverified_hypothesis";
-      const color = STATUS_COLORS[status].stroke;
+      const color = STATUS_DOT_COLOR[status];
       const isSelected = res?.pair_id === selectedPairId;
       return {
         id: `${edge.caller_id}->${edge.callee_id}`,
@@ -180,13 +176,15 @@ export function BlastGraph({
         target: edge.callee_id,
         animated: status === "verified_regression",
         label: `${edge.hop_distance}-hop · L${edge.call_site_line}`,
-        labelStyle: { fill: "#cbd5e1", fontSize: 11, fontFamily: "monospace" },
-        labelBgStyle: { fill: "#0f172a", fillOpacity: 0.9 },
+        labelStyle: { fill: "#a1a1aa", fontSize: 11, fontFamily: "ui-monospace, monospace" },
+        labelBgStyle: { fill: "#09090b", fillOpacity: 0.95 },
+        labelBgPadding: [6, 3],
+        labelBgBorderRadius: 4,
         markerEnd: { type: MarkerType.ArrowClosed, color },
         style: {
           stroke: color,
-          strokeWidth: isSelected ? 3.2 : status === "verified_regression" ? 2.4 : 1.6,
-          strokeDasharray: status === "unverified_hypothesis" ? "6 4" : undefined,
+          strokeWidth: isSelected ? 2.5 : status === "verified_regression" ? 1.8 : 1.3,
+          strokeDasharray: status === "unverified_hypothesis" ? "5 4" : undefined,
         },
       };
     });
@@ -195,27 +193,30 @@ export function BlastGraph({
   }, [report, selectedPairId]);
 
   const selectBySymbolId = (symbolId: string) => {
-    const match = report.results.find(
-      (r) => r.caller_id === symbolId || r.callee_id === symbolId,
-    );
+    const match =
+      report.results.find((r) => r.caller_id === symbolId) ??
+      report.results.find(
+        (r) => r.callee_id === symbolId && r.status === "verified_regression",
+      ) ??
+      report.results.find((r) => r.callee_id === symbolId);
     if (match) {
       onSelectPair(match.pair_id);
     }
   };
 
   return (
-    <div className="relative h-full w-full rounded-xl border border-slate-800 bg-slate-950">
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-2 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-[11px] backdrop-blur">
-        <span className="flex items-center gap-1.5 text-red-300">
-          <span className="h-2 w-2 rounded-full bg-red-500" />
+    <div className="relative h-full w-full rounded-md border border-zinc-800 bg-[#09090b]">
+      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-3 rounded-md border border-zinc-800 bg-[#0d1117]/95 px-3 py-1.5 text-[11px] text-zinc-400">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
           Verified Regression
         </span>
-        <span className="flex items-center gap-1.5 text-amber-300">
-          <span className="h-2 w-2 rounded-full bg-amber-500" />
-          Unverified Hypothesis
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#D97706]" />
+          Unverified
         </span>
-        <span className="flex items-center gap-1.5 text-emerald-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#6B7280]" />
           Safe Caller
         </span>
       </div>
@@ -228,15 +229,22 @@ export function BlastGraph({
         onNodeClick={(_evt, node) => selectBySymbolId(node.id)}
         onEdgeClick={(_evt, edge) => selectBySymbolId(edge.source)}
       >
-        <Background color="#1e293b" gap={18} />
-        <Controls className="!border-slate-700 !bg-slate-900 !text-slate-200" />
+        <Background color="#18181b" gap={20} />
+        <Controls className="!rounded-md !border !border-zinc-800 !bg-zinc-900" />
         <MiniMap
           pannable
           zoomable
-          nodeColor={(n) =>
-            (n.data as SymbolCardData).symbol.is_modified ? "#8b5cf6" : "#334155"
-          }
-          className="!border-slate-800 !bg-slate-900"
+          bgColor="#0d1117"
+          maskColor="rgba(9, 9, 11, 0.72)"
+          nodeStrokeWidth={1.5}
+          nodeStrokeColor="#52525b"
+          nodeColor={(n) => {
+            const data = n.data as SymbolCardData | undefined;
+            if (data?.symbol?.is_modified) return "#e4e4e7";
+            if (data?.status) return STATUS_DOT_COLOR[data.status];
+            return "#52525b";
+          }}
+          className="!rounded-md !border !border-zinc-800 !bg-[#0d1117]"
         />
       </ReactFlow>
     </div>
