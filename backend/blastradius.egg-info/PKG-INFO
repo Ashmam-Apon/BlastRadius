@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: blastradius
+Version: 0.1.0
+Summary: Silent behavioral regression detector via AST slicing, Gemini contract-drift analysis, and ephemeral git worktree verification.
+Requires-Python: >=3.11
+Requires-Dist: typer>=0.12.0
+Requires-Dist: pydantic>=2.6.0
+Requires-Dist: tree-sitter>=0.23.0
+Requires-Dist: tree-sitter-python>=0.23.0
+Requires-Dist: tree-sitter-typescript>=0.23.0
+Requires-Dist: networkx>=3.2
+Requires-Dist: google-genai>=3.0.0
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn>=0.30.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: httpx>=0.27.0; extra == "dev"

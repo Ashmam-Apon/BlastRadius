@@ -1,0 +1,171 @@
+{
+  "repo_name": "acme-commerce",
+  "base_ref": "main~1",
+  "head_ref": "feat/guest-tier-nullability",
+  "nodes": [
+    {
+      "symbol_id": "pricing/discounts.py::resolve_tier_discount",
+      "name": "resolve_tier_discount",
+      "file_path": "pricing/discounts.py",
+      "language": "python",
+      "start_line": 4,
+      "end_line": 12,
+      "signature": "def resolve_tier_discount(tier: str) -> dict[str, float | str] | None",
+      "source_code": "def resolve_tier_discount(tier: str) -> dict[str, float | str] | None:\n    tiers = {\"vip\": 0.2, \"member\": 0.1}\n    if tier not in tiers:\n        return None\n    return {\"rate\": tiers[tier], \"label\": tier.upper()}",
+      "is_modified": true
+    },
+    {
+      "symbol_id": "checkout/totals.py::compute_cart_total",
+      "name": "compute_cart_total",
+      "file_path": "checkout/totals.py",
+      "language": "python",
+      "start_line": 6,
+      "end_line": 11,
+      "signature": "def compute_cart_total(subtotal: float, tier: str) -> float",
+      "source_code": "def compute_cart_total(subtotal: float, tier: str) -> float:\n    discount = resolve_tier_discount(tier)\n    rate = float(discount[\"rate\"])\n    return round(subtotal * (1.0 - rate), 2)",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "api/orders.py::submit_order",
+      "name": "submit_order",
+      "file_path": "api/orders.py",
+      "language": "python",
+      "start_line": 10,
+      "end_line": 16,
+      "signature": "def submit_order(cart_subtotal: float, customer_tier: str = \"guest\") -> dict[str, object]",
+      "source_code": "def submit_order(cart_subtotal: float, customer_tier: str = \"guest\") -> dict[str, object]:\n    charged = compute_cart_total(cart_subtotal, customer_tier)\n    return {\"status\": \"accepted\", \"charged\": charged}",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "billing/invoices.py::format_discount_badge",
+      "name": "format_discount_badge",
+      "file_path": "billing/invoices.py",
+      "language": "python",
+      "start_line": 5,
+      "end_line": 11,
+      "signature": "def format_discount_badge(tier: str) -> str",
+      "source_code": "def format_discount_badge(tier: str) -> str:\n    discount = resolve_tier_discount(tier) or {\"label\": \"STANDARD\"}\n    return f\"TIER:{discount['label']}\"",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "analytics/telemetry.py::record_discount_lookup",
+      "name": "record_discount_lookup",
+      "file_path": "analytics/telemetry.py",
+      "language": "python",
+      "start_line": 3,
+      "end_line": 9,
+      "signature": "def record_discount_lookup(tier: str) -> str",
+      "source_code": "def record_discount_lookup(tier: str) -> str:\n    discount = resolve_tier_discount(tier)\n    return \"applied\" if discount is not None else \"none\"",
+      "is_modified": false
+    }
+  ],
+  "edges": [
+    {
+      "caller_id": "checkout/totals.py::compute_cart_total",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "call_site_line": 7,
+      "hop_distance": 1
+    },
+    {
+      "caller_id": "api/orders.py::submit_order",
+      "callee_id": "checkout/totals.py::compute_cart_total",
+      "call_site_line": 11,
+      "hop_distance": 2
+    },
+    {
+      "caller_id": "billing/invoices.py::format_discount_badge",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "call_site_line": 6,
+      "hop_distance": 1
+    },
+    {
+      "caller_id": "analytics/telemetry.py::record_discount_lookup",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "call_site_line": 4,
+      "hop_distance": 1
+    }
+  ],
+  "results": [
+    {
+      "pair_id": "checkout/totals.py::compute_cart_total->pricing/discounts.py::resolve_tier_discount",
+      "caller_id": "checkout/totals.py::compute_cart_total",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "status": "verified_regression",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "nullability",
+        "violated_assumption": "compute_cart_total unconditionally indexes discount['rate'], assuming resolve_tier_discount always returns a dict. In HEAD, unknown/guest tiers return None.",
+        "confidence": 0.97,
+        "reproduction_test_code": "from checkout.totals import compute_cart_total\n\ndef test_guest_tier_cart_total():\n    assert compute_cart_total(100.0, \"guest\") == 100.0\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 1,
+      "failure_trace": "F\n================================== FAILURES ===================================\n_________________________ test_guest_tier_cart_total __________________________\n\n    def test_guest_tier_cart_total():\n>       assert compute_cart_total(100.0, \"guest\") == 100.0\n\n_blastradius_repro_a8f31c902b.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsubtotal = 100.0, tier = 'guest'\n\n    def compute_cart_total(subtotal: float, tier: str) -> float:\n        discount = resolve_tier_discount(tier)\n>       rate = float(discount[\"rate\"])\nE       TypeError: 'NoneType' object is not subscriptable\n\ncheckout/totals.py:8: TypeError\n1 failed in 0.08s",
+      "execution_ms": 412
+    },
+    {
+      "pair_id": "api/orders.py::submit_order->pricing/discounts.py::resolve_tier_discount",
+      "caller_id": "api/orders.py::submit_order",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "status": "verified_regression",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "nullability",
+        "violated_assumption": "submit_order defaults customer_tier to 'guest' and relies transitively on compute_cart_total -> resolve_tier_discount returning a non-None dict.",
+        "confidence": 0.93,
+        "reproduction_test_code": "from api.orders import submit_order\n\ndef test_default_guest_order_succeeds():\n    res = submit_order(50.0)\n    assert res == {\"status\": \"accepted\", \"charged\": 50.0}\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 1,
+      "failure_trace": "F\n================================== FAILURES ===================================\n______________________ test_default_guest_order_succeeds ______________________\n\n    def test_default_guest_order_succeeds():\n>       res = submit_order(50.0)\n\n_blastradius_repro_91d42e0bc4.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\napi/orders.py:11: in submit_order\n    charged = compute_cart_total(cart_subtotal, customer_tier)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nsubtotal = 50.0, tier = 'guest'\n\n    def compute_cart_total(subtotal: float, tier: str) -> float:\n        discount = resolve_tier_discount(tier)\n>       rate = float(discount[\"rate\"])\nE       TypeError: 'NoneType' object is not subscriptable\n\ncheckout/totals.py:8: TypeError\n1 failed in 0.09s",
+      "execution_ms": 438
+    },
+    {
+      "pair_id": "billing/invoices.py::format_discount_badge->pricing/discounts.py::resolve_tier_discount",
+      "caller_id": "billing/invoices.py::format_discount_badge",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "status": "unverified_hypothesis",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "return_shape",
+        "violated_assumption": "format_discount_badge might receive an unexpected label string if resolve_tier_discount changed fallback formatting.",
+        "confidence": 0.42,
+        "reproduction_test_code": "from billing.invoices import format_discount_badge\n\ndef test_guest_badge():\n    assert format_discount_badge(\"guest\") == \"TIER:STANDARD\"\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 0,
+      "failure_trace": "Reproduction test passed on both base and head revisions (no behavioral divergence observed).",
+      "execution_ms": 365
+    },
+    {
+      "pair_id": "analytics/telemetry.py::record_discount_lookup->pricing/discounts.py::resolve_tier_discount",
+      "caller_id": "analytics/telemetry.py::record_discount_lookup",
+      "callee_id": "pricing/discounts.py::resolve_tier_discount",
+      "status": "safe_caller",
+      "hypothesis": {
+        "has_drift": false,
+        "drift_category": null,
+        "violated_assumption": "Caller explicitly guards against None with `if discount is not None`.",
+        "confidence": 0.98,
+        "reproduction_test_code": "",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": null,
+      "head_exit_code": null,
+      "failure_trace": null,
+      "execution_ms": 0
+    }
+  ],
+  "summary_stats": {
+    "total_nodes": 5,
+    "modified_nodes": 1,
+    "total_edges": 4,
+    "total_pairs": 4,
+    "verified_regressions": 2,
+    "unverified_hypotheses": 1,
+    "safe_callers": 1
+  }
+}
