@@ -1,2 +1,0 @@
-blastradius
-tests
