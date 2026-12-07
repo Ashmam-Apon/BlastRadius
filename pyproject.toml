@@ -6,7 +6,22 @@ build-backend = "setuptools.build_meta"
 name = "blastradius"
 version = "0.1.0"
 description = "Silent behavioral regression detector via AST slicing, Gemini contract-drift analysis, and ephemeral git worktree verification."
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
+keywords = ["static-analysis", "ast", "tree-sitter", "gemini", "testing", "regression-testing", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "typer>=0.12.0",
     "pydantic>=2.6.0",
@@ -30,6 +45,9 @@ blastradius = "blastradius.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["backend"]
+
+[tool.setuptools.package-data]
+blastradius = ["_assets/**/*", "_assets/**/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]

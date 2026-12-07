@@ -1,0 +1,113 @@
+<svg class="rich-terminal" viewBox="0 0 994 367.2" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-2953887917-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-2953887917-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-2953887917-r1 { fill: #c5c8c6;font-weight: bold }
+.terminal-2953887917-r2 { fill: #c5c8c6 }
+.terminal-2953887917-r3 { fill: #868887 }
+.terminal-2953887917-r4 { fill: #4e707b;font-weight: bold }
+.terminal-2953887917-r5 { fill: #cc555a;font-weight: bold }
+.terminal-2953887917-r6 { fill: #cc555a }
+.terminal-2953887917-r7 { fill: #d0b344;font-weight: bold }
+.terminal-2953887917-r8 { fill: #d0b344 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-2953887917-clip-terminal">
+      <rect x="0" y="0" width="975.0" height="316.2" />
+    </clipPath>
+    <clipPath id="terminal-2953887917-line-0">
+    <rect x="0" y="1.5" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-1">
+    <rect x="0" y="25.9" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-2">
+    <rect x="0" y="50.3" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-3">
+    <rect x="0" y="74.7" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-4">
+    <rect x="0" y="99.1" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-5">
+    <rect x="0" y="123.5" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-6">
+    <rect x="0" y="147.9" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-7">
+    <rect x="0" y="172.3" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-8">
+    <rect x="0" y="196.7" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-9">
+    <rect x="0" y="221.1" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-10">
+    <rect x="0" y="245.5" width="976" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2953887917-line-11">
+    <rect x="0" y="269.9" width="976" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="992" height="365.2" rx="8"/><text class="terminal-2953887917-title" fill="#c5c8c6" text-anchor="middle" x="496" y="27">blastradius&#160;demo&#160;--cli</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-2953887917-clip-terminal)">
+    
+    <g class="terminal-2953887917-matrix">
+    <text class="terminal-2953887917-r1" x="0" y="20" textLength="158.6" clip-path="url(#terminal-2953887917-line-0)">py-api-client</text><text class="terminal-2953887917-r3" x="183" y="20" textLength="61" clip-path="url(#terminal-2953887917-line-0)">main~</text><text class="terminal-2953887917-r4" x="244" y="20" textLength="12.2" clip-path="url(#terminal-2953887917-line-0)">1</text><text class="terminal-2953887917-r3" x="256.2" y="20" textLength="146.4" clip-path="url(#terminal-2953887917-line-0)">..fix/empty-</text><text class="terminal-2953887917-r4" x="402.6" y="20" textLength="36.6" clip-path="url(#terminal-2953887917-line-0)">204</text><text class="terminal-2953887917-r3" x="439.2" y="20" textLength="109.8" clip-path="url(#terminal-2953887917-line-0)">-handling</text><text class="terminal-2953887917-r5" x="573.4" y="20" textLength="12.2" clip-path="url(#terminal-2953887917-line-0)">2</text><text class="terminal-2953887917-r6" x="585.6" y="20" textLength="256.2" clip-path="url(#terminal-2953887917-line-0)">&#160;Verified&#160;Regressions</text><text class="terminal-2953887917-r2" x="841.8" y="20" textLength="36.6" clip-path="url(#terminal-2953887917-line-0)">&#160;·&#160;</text><text class="terminal-2953887917-r7" x="878.4" y="20" textLength="12.2" clip-path="url(#terminal-2953887917-line-0)">1</text><text class="terminal-2953887917-r2" x="976" y="20" textLength="12.2" clip-path="url(#terminal-2953887917-line-0)">
+</text><text class="terminal-2953887917-r8" x="0" y="44.4" textLength="122" clip-path="url(#terminal-2953887917-line-1)">Unverified</text><text class="terminal-2953887917-r2" x="122" y="44.4" textLength="36.6" clip-path="url(#terminal-2953887917-line-1)">&#160;·&#160;</text><text class="terminal-2953887917-r4" x="158.6" y="44.4" textLength="12.2" clip-path="url(#terminal-2953887917-line-1)">1</text><text class="terminal-2953887917-r3" x="170.8" y="44.4" textLength="146.4" clip-path="url(#terminal-2953887917-line-1)">&#160;Safe&#160;Caller</text><text class="terminal-2953887917-r2" x="976" y="44.4" textLength="12.2" clip-path="url(#terminal-2953887917-line-1)">
+</text><text class="terminal-2953887917-r1" x="0" y="68.8" textLength="390.4" clip-path="url(#terminal-2953887917-line-2)">client/http.py::decode_json_body</text><text class="terminal-2953887917-r3" x="402.6" y="68.8" textLength="122" clip-path="url(#terminal-2953887917-line-2)">(modified)</text><text class="terminal-2953887917-r2" x="976" y="68.8" textLength="12.2" clip-path="url(#terminal-2953887917-line-2)">
+</text><text class="terminal-2953887917-r2" x="0" y="93.2" textLength="48.8" clip-path="url(#terminal-2953887917-line-3)">├──&#160;</text><text class="terminal-2953887917-r5" x="48.8" y="93.2" textLength="97.6" clip-path="url(#terminal-2953887917-line-3)">VERIFIED</text><text class="terminal-2953887917-r1" x="170.8" y="93.2" textLength="524.6" clip-path="url(#terminal-2953887917-line-3)">client/pagination.py::fetch_paginated_items</text><text class="terminal-2953887917-r3" x="707.6" y="93.2" textLength="256.2" clip-path="url(#terminal-2953887917-line-3)">(1-hop&#160;:L20,&#160;base:&#160;0&#160;</text><text class="terminal-2953887917-r2" x="976" y="93.2" textLength="12.2" clip-path="url(#terminal-2953887917-line-3)">
+</text><text class="terminal-2953887917-r2" x="0" y="117.6" textLength="48.8" clip-path="url(#terminal-2953887917-line-4)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r3" x="48.8" y="117.6" textLength="134.2" clip-path="url(#terminal-2953887917-line-4)">-&gt;&#160;head:&#160;1)</text><text class="terminal-2953887917-r2" x="976" y="117.6" textLength="12.2" clip-path="url(#terminal-2953887917-line-4)">
+</text><text class="terminal-2953887917-r2" x="0" y="142" textLength="48.8" clip-path="url(#terminal-2953887917-line-5)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r2" x="48.8" y="142" textLength="48.8" clip-path="url(#terminal-2953887917-line-5)">├──&#160;</text><text class="terminal-2953887917-r6" x="97.6" y="142" textLength="683.2" clip-path="url(#terminal-2953887917-line-5)">AttributeError:&#160;&#x27;NoneType&#x27;&#160;object&#160;has&#160;no&#160;attribute&#160;&#x27;get&#x27;</text><text class="terminal-2953887917-r2" x="976" y="142" textLength="12.2" clip-path="url(#terminal-2953887917-line-5)">
+</text><text class="terminal-2953887917-r2" x="0" y="166.4" textLength="48.8" clip-path="url(#terminal-2953887917-line-6)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r2" x="48.8" y="166.4" textLength="48.8" clip-path="url(#terminal-2953887917-line-6)">└──&#160;</text><text class="terminal-2953887917-r5" x="97.6" y="166.4" textLength="97.6" clip-path="url(#terminal-2953887917-line-6)">VERIFIED</text><text class="terminal-2953887917-r1" x="219.6" y="166.4" textLength="488" clip-path="url(#terminal-2953887917-line-6)">services/sync.py::sync_workspace_records</text><text class="terminal-2953887917-r3" x="719.8" y="166.4" textLength="256.2" clip-path="url(#terminal-2953887917-line-6)">(2-hop&#160;:L12,&#160;base:&#160;0&#160;</text><text class="terminal-2953887917-r2" x="976" y="166.4" textLength="12.2" clip-path="url(#terminal-2953887917-line-6)">
+</text><text class="terminal-2953887917-r2" x="0" y="190.8" textLength="48.8" clip-path="url(#terminal-2953887917-line-7)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r3" x="97.6" y="190.8" textLength="134.2" clip-path="url(#terminal-2953887917-line-7)">-&gt;&#160;head:&#160;1)</text><text class="terminal-2953887917-r2" x="976" y="190.8" textLength="12.2" clip-path="url(#terminal-2953887917-line-7)">
+</text><text class="terminal-2953887917-r2" x="0" y="215.2" textLength="48.8" clip-path="url(#terminal-2953887917-line-8)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r2" x="97.6" y="215.2" textLength="48.8" clip-path="url(#terminal-2953887917-line-8)">└──&#160;</text><text class="terminal-2953887917-r6" x="146.4" y="215.2" textLength="683.2" clip-path="url(#terminal-2953887917-line-8)">AttributeError:&#160;&#x27;NoneType&#x27;&#160;object&#160;has&#160;no&#160;attribute&#160;&#x27;get&#x27;</text><text class="terminal-2953887917-r2" x="976" y="215.2" textLength="12.2" clip-path="url(#terminal-2953887917-line-8)">
+</text><text class="terminal-2953887917-r2" x="0" y="239.6" textLength="48.8" clip-path="url(#terminal-2953887917-line-9)">├──&#160;</text><text class="terminal-2953887917-r8" x="48.8" y="239.6" textLength="122" clip-path="url(#terminal-2953887917-line-9)">UNVERIFIED</text><text class="terminal-2953887917-r1" x="195.2" y="239.6" textLength="451.4" clip-path="url(#terminal-2953887917-line-9)">client/webhooks.py::parse_webhook_ack</text><text class="terminal-2953887917-r3" x="658.8" y="239.6" textLength="280.6" clip-path="url(#terminal-2953887917-line-9)">(1-hop&#160;:L8,&#160;base:&#160;0&#160;-&gt;&#160;</text><text class="terminal-2953887917-r2" x="976" y="239.6" textLength="12.2" clip-path="url(#terminal-2953887917-line-9)">
+</text><text class="terminal-2953887917-r2" x="0" y="264" textLength="48.8" clip-path="url(#terminal-2953887917-line-10)">│&#160;&#160;&#160;</text><text class="terminal-2953887917-r3" x="48.8" y="264" textLength="97.6" clip-path="url(#terminal-2953887917-line-10)">head:&#160;0)</text><text class="terminal-2953887917-r2" x="976" y="264" textLength="12.2" clip-path="url(#terminal-2953887917-line-10)">
+</text><text class="terminal-2953887917-r2" x="0" y="288.4" textLength="48.8" clip-path="url(#terminal-2953887917-line-11)">└──&#160;</text><text class="terminal-2953887917-r3" x="48.8" y="288.4" textLength="48.8" clip-path="url(#terminal-2953887917-line-11)">SAFE</text><text class="terminal-2953887917-r1" x="122" y="288.4" textLength="475.8" clip-path="url(#terminal-2953887917-line-11)">client/health.py::check_endpoint_health</text><text class="terminal-2953887917-r3" x="610" y="288.4" textLength="146.4" clip-path="url(#terminal-2953887917-line-11)">(1-hop&#160;:L6,&#160;</text><text class="terminal-2953887917-r3" x="756.4" y="288.4" textLength="146.4" clip-path="url(#terminal-2953887917-line-11)">skipped&#160;(no&#160;</text><text class="terminal-2953887917-r2" x="976" y="288.4" textLength="12.2" clip-path="url(#terminal-2953887917-line-11)">
+</text><text class="terminal-2953887917-r3" x="48.8" y="312.8" textLength="73.2" clip-path="url(#terminal-2953887917-line-12)">drift)</text><text class="terminal-2953887917-r3" x="122" y="312.8" textLength="12.2" clip-path="url(#terminal-2953887917-line-12)">)</text><text class="terminal-2953887917-r2" x="976" y="312.8" textLength="12.2" clip-path="url(#terminal-2953887917-line-12)">
+</text>
+    </g>
+    </g>
+</svg>

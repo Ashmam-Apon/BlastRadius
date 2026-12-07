@@ -1,0 +1,8 @@
+{
+  "client/http.py::decode_json_body": {
+    "callee_id": "client/http.py::decode_json_body",
+    "before_code": "def decode_json_body(response: HttpResponse) -> dict[str, Any]:\n    if response.status_code == 204 or not response.content:\n        return {}\n    return json.loads(response.content)",
+    "after_code": "def decode_json_body(response: HttpResponse) -> dict[str, Any] | None:\n    if response.status_code == 204 or not response.content:\n        return None\n    return json.loads(response.content)",
+    "unified_diff": "--- a/client/http.py::decode_json_body\n+++ b/client/http.py::decode_json_body\n@@ -1,4 +1,4 @@\n-def decode_json_body(response: HttpResponse) -> dict[str, Any]:\n+def decode_json_body(response: HttpResponse) -> dict[str, Any] | None:\n     if response.status_code == 204 or not response.content:\n-        return {}\n+        return None\n     return json.loads(response.content)"
+  }
+}

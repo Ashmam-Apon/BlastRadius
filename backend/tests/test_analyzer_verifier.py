@@ -6,9 +6,11 @@ import subprocess
 from types import SimpleNamespace
 from google.genai import types
 
+import pytest
 from blastradius.analyzer.cache import DiskCache, compute_cache_key
 from blastradius.analyzer.gemini_client import (
     DEFAULT_MODEL,
+    MissingApiKeyError,
     analyze_slice_pair,
     build_contract_prompt,
 )
@@ -136,6 +138,14 @@ def test_gemini_config_no_schema_duplication_and_sha256_cache(tmp_path: Path) ->
     assert len(client.models.calls) == 1
 
 
+def test_missing_api_key_raises_actionable_error_on_cache_miss(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    pair = _sample_pair()
+    cache = DiskCache(tmp_path / ".blastradius_cache")
+    with pytest.raises(MissingApiKeyError, match="GEMINI_API_KEY"):
+        analyze_slice_pair(pair, client=None, cache=cache)
+
+
 def test_ephemeral_worktree_gate_verifies_regression_and_strips_secrets(
     tmp_path: Path, monkeypatch
 ) -> None:
@@ -213,9 +223,37 @@ def test_ephemeral_worktree_gate_verifies_regression_and_strips_secrets(
 
     # End-to-end pipeline with fake client produces BlastRadiusReport and cleans worktrees.
     client = _FakeGenAIClient(repro_hyp)
-    report = run_analysis_pipeline(tmp_path, "base_ref", "head_ref", client=client)
+    report = run_analysis_pipeline(tmp_path, "base_ref", "head_ref", client=client, max_workers=4)
     assert report.summary_stats["verified_regressions"] == 1
     assert report.summary_stats["total_pairs"] == 1
+
+    # Cached CLI end-to-end check: `blastradius analyze --fail-on-regression --format markdown`
+    # runs with zero GEMINI_API_KEY using `.blastradius_cache/` and exits 1 on verified regression.
+    from typer.testing import CliRunner
+    from blastradius.cli import app as cli_app
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    out_report = tmp_path / "ci_report.json"
+    cli_res = CliRunner().invoke(
+        cli_app,
+        [
+            "analyze",
+            "--repo",
+            str(tmp_path),
+            "--base",
+            "base_ref",
+            "--head",
+            "head_ref",
+            "--out",
+            str(out_report),
+            "--format",
+            "markdown",
+            "--fail-on-regression",
+        ],
+    )
+    assert cli_res.exit_code == 1
+    assert "## BlastRadius Report" in cli_res.output
+    assert out_report.is_file()
 
     # Ensure only the main worktree remains registered.
     worktree_list = _git(tmp_path, "worktree", "list", "--porcelain")

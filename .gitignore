@@ -1,0 +1,20 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# BlastRadius local cache & generated reports
+.blastradius_cache/
+blastradius_report.json
+
+# Frontend dependencies (frontend/dist is tracked for zero-Node demo mode)
+frontend/node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

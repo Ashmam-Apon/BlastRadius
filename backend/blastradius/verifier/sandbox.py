@@ -29,7 +29,7 @@ _SAFE_ENV_KEYS = (
 )
 
 
-def _sanitized_env(worktree_dir: Path, framework: str) -> dict[str, str]:
+def _sanitized_env(worktree_dir: Path, repo_root: Path, framework: str) -> dict[str, str]:
     """Return stripped environment variables with zero API secrets."""
     env: dict[str, str] = {}
     for key in _SAFE_ENV_KEYS:
@@ -39,6 +39,14 @@ def _sanitized_env(worktree_dir: Path, framework: str) -> dict[str, str]:
     if framework == "pytest":
         env["PYTHONPATH"] = str(worktree_dir)
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+    elif framework == "vitest":
+        node_modules = repo_root / "node_modules"
+        if node_modules.is_dir():
+            env["NODE_PATH"] = str(node_modules)
+            bin_dir = node_modules / ".bin"
+            if bin_dir.is_dir():
+                existing_path = env.get("PATH", "")
+                env["PATH"] = f"{bin_dir}{os.pathsep}{existing_path}" if existing_path else str(bin_dir)
     return env
 
 
@@ -56,6 +64,7 @@ def _run_git(repo_root: Path, args: list[str], check: bool = True) -> subprocess
 
 def _execute_in_worktree(
     worktree_dir: Path,
+    repo_root: Path,
     pair_hash: str,
     hypothesis: ContractHypothesis,
     timeout_seconds: float,
@@ -66,8 +75,12 @@ def _execute_in_worktree(
         cmd = [sys.executable, "-m", "pytest", "-q", test_name]
     else:
         test_name = f"_blastradius_repro_{pair_hash}.test.ts"
-        npx_bin = shutil.which("npx") or "npx"
-        cmd = [npx_bin, "vitest", "run", test_name]
+        local_vitest = repo_root / "node_modules" / ".bin" / ("vitest.cmd" if os.name == "nt" else "vitest")
+        if local_vitest.is_file():
+            cmd = [str(local_vitest), "run", test_name]
+        else:
+            npx_bin = shutil.which("npx") or "npx"
+            cmd = [npx_bin, "vitest", "run", test_name]
 
     test_path = worktree_dir / test_name
     test_path.write_text(hypothesis.reproduction_test_code, encoding="utf-8")
@@ -76,7 +89,7 @@ def _execute_in_worktree(
         proc = subprocess.run(
             cmd,
             cwd=worktree_dir,
-            env=_sanitized_env(worktree_dir, framework),
+            env=_sanitized_env(worktree_dir, repo_root, framework),
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -127,10 +140,10 @@ def verify_hypothesis(
         _run_git(repo_root, ["worktree", "add", "--detach", str(head_dir), head_ref])
 
         base_exit, base_output = _execute_in_worktree(
-            base_dir, short_hash, hypothesis, timeout_seconds
+            base_dir, repo_root, short_hash, hypothesis, timeout_seconds
         )
         head_exit, head_output = _execute_in_worktree(
-            head_dir, short_hash, hypothesis, timeout_seconds
+            head_dir, repo_root, short_hash, hypothesis, timeout_seconds
         )
 
         if base_exit == 0 and head_exit != 0:

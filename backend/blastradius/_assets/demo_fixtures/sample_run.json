@@ -1,0 +1,171 @@
+{
+  "repo_name": "py-api-client",
+  "base_ref": "main~1",
+  "head_ref": "fix/empty-204-handling",
+  "nodes": [
+    {
+      "symbol_id": "client/http.py::decode_json_body",
+      "name": "decode_json_body",
+      "file_path": "client/http.py",
+      "language": "python",
+      "start_line": 12,
+      "end_line": 21,
+      "signature": "def decode_json_body(response: HttpResponse) -> dict[str, Any] | None",
+      "source_code": "def decode_json_body(response: HttpResponse) -> dict[str, Any] | None:\n    if response.status_code == 204 or not response.content:\n        return None\n    return json.loads(response.content)",
+      "is_modified": true
+    },
+    {
+      "symbol_id": "client/pagination.py::fetch_paginated_items",
+      "name": "fetch_paginated_items",
+      "file_path": "client/pagination.py",
+      "language": "python",
+      "start_line": 18,
+      "end_line": 26,
+      "signature": "def fetch_paginated_items(transport: Transport, cursor: str | None = None) -> tuple[list[dict[str, Any]], str | None]",
+      "source_code": "def fetch_paginated_items(transport: Transport, cursor: str | None = None) -> tuple[list[dict[str, Any]], str | None]:\n    resp = transport.get(\"/v1/items\", params={\"cursor\": cursor})\n    payload = decode_json_body(resp)\n    return payload.get(\"items\", []), payload.get(\"next_cursor\")",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "services/sync.py::sync_workspace_records",
+      "name": "sync_workspace_records",
+      "file_path": "services/sync.py",
+      "language": "python",
+      "start_line": 9,
+      "end_line": 19,
+      "signature": "def sync_workspace_records(transport: Transport) -> list[dict[str, Any]]",
+      "source_code": "def sync_workspace_records(transport: Transport) -> list[dict[str, Any]]:\n    collected: list[dict[str, Any]] = []\n    cursor: str | None = None\n    items, cursor = fetch_paginated_items(transport, cursor=cursor)\n    collected.extend(items)\n    return collected",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "client/webhooks.py::parse_webhook_ack",
+      "name": "parse_webhook_ack",
+      "file_path": "client/webhooks.py",
+      "language": "python",
+      "start_line": 7,
+      "end_line": 13,
+      "signature": "def parse_webhook_ack(response: HttpResponse) -> str",
+      "source_code": "def parse_webhook_ack(response: HttpResponse) -> str:\n    body = decode_json_body(response) or {}\n    return str(body.get(\"ack_id\", \"accepted\"))",
+      "is_modified": false
+    },
+    {
+      "symbol_id": "client/health.py::check_endpoint_health",
+      "name": "check_endpoint_health",
+      "file_path": "client/health.py",
+      "language": "python",
+      "start_line": 5,
+      "end_line": 12,
+      "signature": "def check_endpoint_health(response: HttpResponse) -> bool",
+      "source_code": "def check_endpoint_health(response: HttpResponse) -> bool:\n    body = decode_json_body(response)\n    if body is None:\n        return response.status_code == 204\n    return body.get(\"status\") == \"ok\"",
+      "is_modified": false
+    }
+  ],
+  "edges": [
+    {
+      "caller_id": "client/pagination.py::fetch_paginated_items",
+      "callee_id": "client/http.py::decode_json_body",
+      "call_site_line": 20,
+      "hop_distance": 1
+    },
+    {
+      "caller_id": "services/sync.py::sync_workspace_records",
+      "callee_id": "client/pagination.py::fetch_paginated_items",
+      "call_site_line": 12,
+      "hop_distance": 2
+    },
+    {
+      "caller_id": "client/webhooks.py::parse_webhook_ack",
+      "callee_id": "client/http.py::decode_json_body",
+      "call_site_line": 8,
+      "hop_distance": 1
+    },
+    {
+      "caller_id": "client/health.py::check_endpoint_health",
+      "callee_id": "client/http.py::decode_json_body",
+      "call_site_line": 6,
+      "hop_distance": 1
+    }
+  ],
+  "results": [
+    {
+      "pair_id": "client/pagination.py::fetch_paginated_items->client/http.py::decode_json_body",
+      "caller_id": "client/pagination.py::fetch_paginated_items",
+      "callee_id": "client/http.py::decode_json_body",
+      "status": "verified_regression",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "nullability",
+        "violated_assumption": "fetch_paginated_items calls payload.get('items', []) assuming decode_json_body always returns a dict. On HTTP 204 or empty bodies, HEAD now returns None.",
+        "confidence": 1.0,
+        "reproduction_test_code": "from client.pagination import fetch_paginated_items\n\ndef test_empty_204_page_returns_empty_list(mock_transport_204):\n    items, next_cursor = fetch_paginated_items(mock_transport_204)\n    assert items == []\n    assert next_cursor is None\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 1,
+      "failure_trace": "F\n================================== FAILURES ===================================\n___________________ test_empty_204_page_returns_empty_list ____________________\n\n    def test_empty_204_page_returns_empty_list(mock_transport_204):\n>       items, next_cursor = fetch_paginated_items(mock_transport_204)\n\n_blastradius_repro_7c41a9e012.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntransport = <MockTransport status=204 content=b''>, cursor = None\n\n    def fetch_paginated_items(transport: Transport, cursor: str | None = None):\n        resp = transport.get(\"/v1/items\", params={\"cursor\": cursor})\n        payload = decode_json_body(resp)\n>       return payload.get(\"items\", []), payload.get(\"next_cursor\")\nE       AttributeError: 'NoneType' object has no attribute 'get'\n\nclient/pagination.py:21: AttributeError\n1 failed in 0.06s",
+      "execution_ms": 384
+    },
+    {
+      "pair_id": "services/sync.py::sync_workspace_records->client/http.py::decode_json_body",
+      "caller_id": "services/sync.py::sync_workspace_records",
+      "callee_id": "client/http.py::decode_json_body",
+      "status": "verified_regression",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "nullability",
+        "violated_assumption": "sync_workspace_records delegates to fetch_paginated_items and expects an empty list on an empty 204 page instead of raising AttributeError.",
+        "confidence": 1.0,
+        "reproduction_test_code": "from services.sync import sync_workspace_records\n\ndef test_sync_handles_empty_204_page(mock_transport_204):\n    assert sync_workspace_records(mock_transport_204) == []\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 1,
+      "failure_trace": "F\n================================== FAILURES ===================================\n______________________ test_sync_handles_empty_204_page _______________________\n\n    def test_sync_handles_empty_204_page(mock_transport_204):\n>       assert sync_workspace_records(mock_transport_204) == []\n\n_blastradius_repro_2f08d4c19a.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nservices/sync.py:12: in sync_workspace_records\n    items, cursor = fetch_paginated_items(transport, cursor=cursor)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ntransport = <MockTransport status=204 content=b''>, cursor = None\n\n    def fetch_paginated_items(transport: Transport, cursor: str | None = None):\n        resp = transport.get(\"/v1/items\", params={\"cursor\": cursor})\n        payload = decode_json_body(resp)\n>       return payload.get(\"items\", []), payload.get(\"next_cursor\")\nE       AttributeError: 'NoneType' object has no attribute 'get'\n\nclient/pagination.py:21: AttributeError\n1 failed in 0.07s",
+      "execution_ms": 409
+    },
+    {
+      "pair_id": "client/webhooks.py::parse_webhook_ack->client/http.py::decode_json_body",
+      "caller_id": "client/webhooks.py::parse_webhook_ack",
+      "callee_id": "client/http.py::decode_json_body",
+      "status": "unverified_hypothesis",
+      "hypothesis": {
+        "has_drift": true,
+        "drift_category": "return_shape",
+        "violated_assumption": "parse_webhook_ack might observe a changed default ack_id when decode_json_body returns None on empty 204 responses.",
+        "confidence": 0.4,
+        "reproduction_test_code": "from client.webhooks import parse_webhook_ack\n\ndef test_webhook_ack_204(mock_response_204):\n    assert parse_webhook_ack(mock_response_204) == \"accepted\"\n",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": 0,
+      "head_exit_code": 0,
+      "failure_trace": "Reproduction test passed on both base and head revisions (no behavioral divergence observed).",
+      "execution_ms": 340
+    },
+    {
+      "pair_id": "client/health.py::check_endpoint_health->client/http.py::decode_json_body",
+      "caller_id": "client/health.py::check_endpoint_health",
+      "callee_id": "client/http.py::decode_json_body",
+      "status": "safe_caller",
+      "hypothesis": {
+        "has_drift": false,
+        "drift_category": null,
+        "violated_assumption": "Caller explicitly guards against None (`if body is None: return response.status_code == 204`).",
+        "confidence": 1.0,
+        "reproduction_test_code": "",
+        "test_framework": "pytest"
+      },
+      "base_exit_code": null,
+      "head_exit_code": null,
+      "failure_trace": null,
+      "execution_ms": 0
+    }
+  ],
+  "summary_stats": {
+    "total_nodes": 5,
+    "modified_nodes": 1,
+    "total_edges": 4,
+    "total_pairs": 4,
+    "verified_regressions": 2,
+    "unverified_hypotheses": 1,
+    "safe_callers": 1
+  }
+}

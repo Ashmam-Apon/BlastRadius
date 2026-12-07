@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from typing import Any
 from google import genai
 from google.genai import types
@@ -8,6 +9,10 @@ from blastradius.analyzer.cache import DiskCache, compute_cache_key
 from blastradius.schemas import ContractHypothesis, Language, SlicePair
 
 DEFAULT_MODEL = "gemini-3.8-flash"
+
+
+class MissingApiKeyError(RuntimeError):
+    """Raised when Gemini inference is required but GEMINI_API_KEY is missing."""
 
 
 def build_contract_prompt(pair: SlicePair) -> str:
@@ -47,7 +52,17 @@ def analyze_slice_pair(
         if cached is not None:
             return cached
 
-    genai_client = client if client is not None else genai.Client()
+    if client is None:
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise MissingApiKeyError(
+                "GEMINI_API_KEY is not set. Export your Google AI Studio key "
+                "(e.g. `$env:GEMINI_API_KEY='...'` or `export GEMINI_API_KEY=...`) "
+                "or run `blastradius demo` for offline mode."
+            )
+        genai_client = genai.Client()
+    else:
+        genai_client = client
+
     prompt = build_contract_prompt(pair)
     config = types.GenerateContentConfig(
         thinking_config=types.ThinkingConfig(thinking_level="low"),

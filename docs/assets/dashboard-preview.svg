@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <defs>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#1e293b"/>
+    </pattern>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <!-- App Background -->
+  <rect width="1440" height="860" rx="10" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+
+  <!-- Top Header -->
+  <rect x="1" y="1" width="1438" height="58" rx="10" fill="#0d1117"/>
+  <rect x="1" y="48" width="1438" height="11" fill="#0d1117"/>
+  <line x1="0" y1="59" x2="1440" y2="59" stroke="#27272a" stroke-width="1"/>
+
+  <text x="24" y="35" fill="#f4f4f5" font-size="14" font-weight="600">BlastRadius</text>
+  <text x="122" y="35" fill="#3f3f46" font-size="14">/</text>
+  <text x="138" y="35" fill="#e4e4e7" font-size="14" font-weight="500">py-api-client</text>
+
+  <rect x="266" y="17" width="236" height="26" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="282" y="34" fill="#a1a1aa" font-size="12">main~1..fix/empty-204-handling</text>
+
+  <!-- Summary Status Badges -->
+  <rect x="960" y="17" width="176" height="26" rx="6" fill="#09090b" stroke="#27272a"/>
+  <circle cx="976" cy="30" r="4" fill="#DC2626"/>
+  <text x="988" y="34" fill="#e4e4e7" font-size="12" font-family="system-ui, -apple-system, sans-serif">2 Verified Regressions</text>
+
+  <rect x="1146" y="17" width="122" height="26" rx="6" fill="#09090b" stroke="#27272a"/>
+  <circle cx="1162" cy="30" r="4" fill="#D97706"/>
+  <text x="1174" y="34" fill="#d4d4d8" font-size="12" font-family="system-ui, -apple-system, sans-serif">1 Unverified</text>
+
+  <rect x="1278" y="17" width="136" height="26" rx="6" fill="#09090b" stroke="#27272a"/>
+  <circle cx="1294" cy="30" r="4" fill="#6B7280"/>
+  <text x="1306" y="34" fill="#a1a1aa" font-size="12" font-family="system-ui, -apple-system, sans-serif">1 Safe Caller</text>
+
+  <!-- Left Column: React Flow Graph -->
+  <rect x="16" y="76" width="696" height="474" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="17" y="77" width="694" height="472" rx="6" fill="url(#dotGrid)"/>
+
+  <!-- Graph Legend -->
+  <rect x="28" y="88" width="320" height="28" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <circle cx="42" cy="102" r="4" fill="#DC2626"/>
+  <text x="52" y="106" fill="#a1a1aa" font-size="11" font-family="system-ui, sans-serif">Verified Regression</text>
+  <circle cx="170" cy="102" r="4" fill="#D97706"/>
+  <text x="180" y="106" fill="#a1a1aa" font-size="11" font-family="system-ui, sans-serif">Unverified</text>
+  <circle cx="252" cy="102" r="4" fill="#6B7280"/>
+  <text x="262" y="106" fill="#a1a1aa" font-size="11" font-family="system-ui, sans-serif">Safe Caller</text>
+
+  <!-- Edges -->
+  <!-- 2-hop -> 1-hop -->
+  <path d="M 218 220 C 244 220, 244 220, 268 220" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="212" y="196" width="62" height="18" rx="4" fill="#09090b"/>
+  <text x="216" y="208" fill="#a1a1aa" font-size="10">2-hop · L12</text>
+
+  <!-- 1-hop fetch -> modified -->
+  <path d="M 458 220 C 488 220, 488 308, 514 308" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <rect x="444" y="246" width="62" height="18" rx="4" fill="#09090b"/>
+  <text x="448" y="258" fill="#a1a1aa" font-size="10">1-hop · L20</text>
+
+  <!-- 1-hop webhook -> modified -->
+  <path d="M 458 320 L 514 320" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowAmber)"/>
+  <rect x="444" y="300" width="58" height="18" rx="4" fill="#09090b"/>
+  <text x="448" y="312" fill="#a1a1aa" font-size="10">1-hop · L8</text>
+
+  <!-- 1-hop health -> modified -->
+  <path d="M 458 424 C 488 424, 488 334, 514 334" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <rect x="444" y="370" width="58" height="18" rx="4" fill="#09090b"/>
+  <text x="448" y="382" fill="#a1a1aa" font-size="10">1-hop · L6</text>
+
+  <!-- Graph Nodes -->
+  <!-- 2-hop: sync_workspace_records -->
+  <rect x="34" y="190" width="184" height="58" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <circle cx="48" cy="211" r="4" fill="#DC2626"/>
+  <text x="58" y="215" fill="#f4f4f5" font-size="11" font-weight="500">sync_workspace_rec...</text>
+  <rect x="172" y="201" width="38" height="16" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="177" y="213" fill="#a1a1aa" font-size="9">2-hop</text>
+  <text x="58" y="233" fill="#71717a" font-size="10">services/sync.py:9</text>
+
+  <!-- 1-hop selected: fetch_paginated_items -->
+  <rect x="270" y="190" width="188" height="58" rx="6" fill="#0d1117" stroke="#d4d4d8" stroke-width="1.4"/>
+  <circle cx="284" cy="211" r="4" fill="#DC2626"/>
+  <text x="294" y="215" fill="#f4f4f5" font-size="11" font-weight="500">fetch_paginated_it...</text>
+  <rect x="412" y="201" width="38" height="16" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="417" y="213" fill="#a1a1aa" font-size="9">1-hop</text>
+  <text x="294" y="233" fill="#71717a" font-size="10">client/pagination.py:18</text>
+
+  <!-- 1-hop unverified: parse_webhook_ack -->
+  <rect x="270" y="292" width="188" height="58" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <circle cx="284" cy="313" r="4" fill="#D97706"/>
+  <text x="294" y="317" fill="#f4f4f5" font-size="11" font-weight="500">parse_webhook_ack</text>
+  <rect x="412" y="303" width="38" height="16" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="417" y="315" fill="#a1a1aa" font-size="9">1-hop</text>
+  <text x="294" y="335" fill="#71717a" font-size="10">client/webhooks.py:7</text>
+
+  <!-- 1-hop safe: check_endpoint_health -->
+  <rect x="270" y="394" width="188" height="58" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <circle cx="284" cy="415" r="4" fill="#6B7280"/>
+  <text x="294" y="419" fill="#f4f4f5" font-size="11" font-weight="500">check_endpoint_health</text>
+  <rect x="412" y="405" width="38" height="16" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="417" y="417" fill="#a1a1aa" font-size="9">1-hop</text>
+  <text x="294" y="437" fill="#71717a" font-size="10">client/health.py:5</text>
+
+  <!-- Modified Callee: decode_json_body -->
+  <rect x="516" y="292" width="182" height="58" rx="6" fill="#0d1117" stroke="#71717a"/>
+  <circle cx="530" cy="313" r="4" fill="#f4f4f5"/>
+  <text x="540" y="317" fill="#f4f4f5" font-size="11" font-weight="500">decode_json_body</text>
+  <rect x="642" y="303" width="48" height="16" rx="4" fill="#18181b" stroke="#3f3f46"/>
+  <text x="647" y="315" fill="#d4d4d8" font-size="9">Modified</text>
+  <text x="540" y="335" fill="#71717a" font-size="10">client/http.py:12</text>
+
+  <!-- MiniMap -->
+  <rect x="572" y="462" width="128" height="76" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <rect x="582" y="482" width="22" height="8" rx="2" fill="#DC2626"/>
+  <rect x="616" y="482" width="22" height="8" rx="2" fill="#DC2626"/>
+  <rect x="616" y="497" width="22" height="8" rx="2" fill="#D97706"/>
+  <rect x="616" y="512" width="22" height="8" rx="2" fill="#6B7280"/>
+  <rect x="652" y="497" width="24" height="8" rx="2" fill="#e4e4e7"/>
+
+  <!-- Left Column Bottom: Upstream Callers List -->
+  <rect x="16" y="564" width="696" height="280" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <text x="32" y="588" fill="#a1a1aa" font-size="12" font-family="system-ui, sans-serif" font-weight="500">Upstream Callers (4)</text>
+
+  <rect x="32" y="602" width="664" height="44" rx="6" fill="#18181b" stroke="#71717a"/>
+  <text x="46" y="628" fill="#e4e4e7" font-size="12">client/pagination.py::fetch_paginated_items</text>
+  <circle cx="614" cy="624" r="4" fill="#DC2626"/>
+  <text x="626" y="628" fill="#a1a1aa" font-size="11">Verified</text>
+
+  <rect x="32" y="654" width="664" height="44" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="46" y="680" fill="#d4d4d8" font-size="12">services/sync.py::sync_workspace_records</text>
+  <circle cx="614" cy="676" r="4" fill="#DC2626"/>
+  <text x="626" y="680" fill="#a1a1aa" font-size="11">Verified</text>
+
+  <rect x="32" y="706" width="664" height="44" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="46" y="732" fill="#d4d4d8" font-size="12">client/webhooks.py::parse_webhook_ack</text>
+  <circle cx="614" cy="728" r="4" fill="#D97706"/>
+  <text x="626" y="732" fill="#a1a1aa" font-size="11">Unverified</text>
+
+  <rect x="32" y="758" width="664" height="44" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="46" y="784" fill="#d4d4d8" font-size="12">client/health.py::check_endpoint_health</text>
+  <circle cx="614" cy="780" r="4" fill="#6B7280"/>
+  <text x="626" y="784" fill="#a1a1aa" font-size="11">Safe</text>
+
+  <!-- Right Column Top: Callee Diff & Caller Context -->
+  <rect x="728" y="76" width="696" height="432" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <text x="746" y="100" fill="#a1a1aa" font-size="11">client/pagination.py::fetch_paginated_items -&gt; client/http.py::decode_json_body</text>
+  <text x="746" y="122" fill="#f4f4f5" font-size="14" font-family="system-ui, sans-serif" font-weight="500">Callee Diff &amp; Caller Context</text>
+  <rect x="1320" y="96" width="88" height="22" rx="6" fill="#18181b" stroke="#3f3f46"/>
+  <text x="1332" y="111" fill="#d4d4d8" font-size="11">nullability</text>
+  <line x1="746" y1="134" x2="1408" y2="134" stroke="#27272a"/>
+
+  <!-- Contract Analysis Box -->
+  <rect x="746" y="146" width="662" height="66" rx="6" fill="#09090b" stroke="#27272a"/>
+  <circle cx="762" cy="166" r="4" fill="#DC2626"/>
+  <text x="774" y="170" fill="#d4d4d8" font-size="12" font-family="system-ui, sans-serif" font-weight="500">Contract Analysis</text>
+  <text x="760" y="191" fill="#a1a1aa" font-size="11" font-family="system-ui, sans-serif">fetch_paginated_items calls payload.get('items', []) assuming decode_json_body always returns a dict.</text>
+
+  <!-- Side-by-side Diff -->
+  <!-- Base -->
+  <rect x="746" y="224" width="325" height="148" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="747" y="225" width="323" height="28" fill="#18181b"/>
+  <text x="760" y="243" fill="#a1a1aa" font-size="11">Base (before)</text>
+  <rect x="747" y="260" width="323" height="22" fill="#450a0a" fill-opacity="0.55"/>
+  <text x="756" y="275" fill="#fecaca" font-size="11">1 - def decode_json_body(resp) -&gt; dict:</text>
+  <text x="756" y="297" fill="#d4d4d8" font-size="11">2     if resp.status_code == 204:</text>
+  <rect x="747" y="305" width="323" height="22" fill="#450a0a" fill-opacity="0.55"/>
+  <text x="756" y="320" fill="#fecaca" font-size="11">3 -       return {}</text>
+  <text x="756" y="342" fill="#d4d4d8" font-size="11">4     return json.loads(resp.content)</text>
+
+  <!-- Head -->
+  <rect x="1083" y="224" width="325" height="148" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="1084" y="225" width="323" height="28" fill="#18181b"/>
+  <text x="1097" y="243" fill="#a1a1aa" font-size="11">Head (modified)</text>
+  <rect x="1084" y="260" width="323" height="22" fill="#022c22" fill-opacity="0.65"/>
+  <text x="1093" y="275" fill="#a7f3d0" font-size="11">1 + def decode_json_body(resp) -&gt; dict|None:</text>
+  <text x="1093" y="297" fill="#d4d4d8" font-size="11">2     if resp.status_code == 204:</text>
+  <rect x="1084" y="305" width="323" height="22" fill="#022c22" fill-opacity="0.65"/>
+  <text x="1093" y="320" fill="#a7f3d0" font-size="11">3 +       return None</text>
+  <text x="1093" y="342" fill="#d4d4d8" font-size="11">4     return json.loads(resp.content)</text>
+
+  <!-- Upstream Caller Code -->
+  <rect x="746" y="384" width="662" height="110" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="747" y="385" width="660" height="26" fill="#18181b"/>
+  <text x="760" y="402" fill="#a1a1aa" font-size="11">Upstream caller · client/pagination.py::fetch_paginated_items</text>
+  <text x="760" y="428" fill="#d4d4d8" font-size="11">def fetch_paginated_items(transport, cursor=None):</text>
+  <text x="760" y="446" fill="#d4d4d8" font-size="11">    resp = transport.get("/v1/items", params={"cursor": cursor})</text>
+  <text x="760" y="464" fill="#d4d4d8" font-size="11">    payload = decode_json_body(resp)</text>
+  <text x="760" y="482" fill="#fecaca" font-size="11">    return payload.get("items", []), payload.get("next_cursor")</text>
+
+  <!-- Right Column Bottom: Worktree Verification -->
+  <rect x="728" y="524" width="696" height="320" rx="6" fill="#0d1117" stroke="#27272a"/>
+  <text x="746" y="549" fill="#f4f4f5" font-size="14" font-family="system-ui, sans-serif" font-weight="500">Worktree Verification (pytest)</text>
+
+  <rect x="1226" y="532" width="124" height="24" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="1238" y="548" fill="#d4d4d8" font-size="11">base: 0 -&gt;</text>
+  <text x="1302" y="548" fill="#f87171" font-size="11">head: 1</text>
+
+  <rect x="1358" y="532" width="52" height="24" rx="6" fill="#09090b" stroke="#27272a"/>
+  <text x="1366" y="548" fill="#71717a" font-size="11">384 ms</text>
+  <line x1="746" y1="564" x2="1408" y2="564" stroke="#27272a"/>
+
+  <rect x="746" y="576" width="662" height="106" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="747" y="577" width="660" height="26" fill="#18181b"/>
+  <text x="760" y="594" fill="#a1a1aa" font-size="11">Reproduction test</text>
+  <text x="760" y="618" fill="#e4e4e7" font-size="11">from client.pagination import fetch_paginated_items</text>
+  <text x="760" y="640" fill="#e4e4e7" font-size="11">def test_empty_204_page_returns_empty_list(mock_transport_204):</text>
+  <text x="760" y="658" fill="#e4e4e7" font-size="11">    items, next_cursor = fetch_paginated_items(mock_transport_204)</text>
+  <text x="760" y="674" fill="#e4e4e7" font-size="11">    assert items == []</text>
+
+  <rect x="746" y="694" width="662" height="134" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="747" y="695" width="660" height="26" fill="#18181b"/>
+  <text x="760" y="712" fill="#a1a1aa" font-size="11">Execution trace</text>
+  <text x="760" y="738" fill="#d4d4d8" font-size="11">    def fetch_paginated_items(transport, cursor=None):</text>
+  <text x="760" y="756" fill="#d4d4d8" font-size="11">        payload = decode_json_body(resp)</text>
+  <text x="760" y="774" fill="#d4d4d8" font-size="11">&gt;       return payload.get("items", []), payload.get("next_cursor")</text>
+  <text x="760" y="794" fill="#f87171" font-size="11" font-weight="600">E       AttributeError: 'NoneType' object has no attribute 'get'</text>
+  <text x="760" y="814" fill="#a1a1aa" font-size="11">client/pagination.py:21: AttributeError   (1 failed in 0.06s)</text>
+</svg>

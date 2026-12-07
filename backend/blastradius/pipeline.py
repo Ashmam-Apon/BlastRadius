@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import threading
 from typing import Any
 
 from blastradius.analyzer.cache import DiskCache
 from blastradius.analyzer.gemini_client import DEFAULT_MODEL, analyze_slice_pair
-from blastradius.schemas import BlastRadiusReport, VerificationResult, VerificationStatus
+from blastradius.schemas import BlastRadiusReport, SlicePair, VerificationResult, VerificationStatus
 from blastradius.slicer.call_graph import slice_upstream_callers
 from blastradius.verifier.sandbox import verify_hypothesis
 
@@ -19,13 +22,21 @@ def run_analysis_pipeline(
     client: Any | None = None,
     cache_dir: Path | None = None,
     timeout_seconds: float = 10.0,
+    max_workers: int = 4,
+    on_progress: Callable[[str], None] | None = None,
 ) -> BlastRadiusReport:
     """Execute Stage 1 (AST Slice) -> Stage 2 (Gemini Contract Analysis) -> Stage 3 (Worktree Gate)."""
+    if on_progress:
+        on_progress(f"Slicing AST and 1..{max_hops}-hop upstream callers ({base_ref}..{head_ref})")
     sliced = slice_upstream_callers(repo_root, base_ref=base_ref, head_ref=head_ref, max_hops=max_hops)
     cache = DiskCache(cache_dir or (repo_root / ".blastradius_cache"))
 
-    results: list[VerificationResult] = []
-    for pair in sliced.pairs:
+    total = len(sliced.pairs)
+    progress_lock = threading.Lock()
+    completed = 0
+
+    def _process_pair(pair: SlicePair) -> VerificationResult:
+        nonlocal completed
         hypothesis = analyze_slice_pair(pair, client=client, cache=cache, model=model)
         result = verify_hypothesis(
             repo_root=repo_root,
@@ -35,7 +46,18 @@ def run_analysis_pipeline(
             hypothesis=hypothesis,
             timeout_seconds=timeout_seconds,
         )
-        results.append(result)
+        if on_progress:
+            with progress_lock:
+                completed += 1
+                on_progress(f"[{completed}/{total}] Verified {pair.caller.symbol_id}")
+        return result
+
+    if total <= 1 or max_workers <= 1:
+        results = [_process_pair(pair) for pair in sliced.pairs]
+    else:
+        worker_count = min(max_workers, total)
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
+            results = list(pool.map(_process_pair, sliced.pairs))
 
     summary_stats = {
         "total_nodes": len(sliced.nodes),

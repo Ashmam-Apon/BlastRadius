@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from importlib import resources
 import json
 from pathlib import Path
 from typing import Any
@@ -16,9 +17,26 @@ from blastradius.slicer.diff_mapper import build_symbol_unified_diff, get_file_a
 DEFAULT_PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
+def _resolve_asset_dir(explicit: Path | None, repo_rel: str, packaged_rel: str) -> Path | None:
+    if explicit is not None:
+        return explicit
+    repo_candidate = DEFAULT_PROJECT_ROOT / repo_rel
+    if repo_candidate.exists():
+        return repo_candidate
+    try:
+        pkg_candidate = Path(str(resources.files("blastradius").joinpath("_assets", packaged_rel)))
+        if pkg_candidate.exists():
+            return pkg_candidate
+    except Exception:
+        pass
+    return None
+
+
 def load_demo_report(fixtures_dir: Path | None = None) -> tuple[BlastRadiusReport, dict[str, dict[str, str]]]:
     """Load pre-verified offline BlastRadiusReport and companion callee diffs."""
-    base_dir = fixtures_dir or (DEFAULT_PROJECT_ROOT / "demo_fixtures")
+    base_dir = _resolve_asset_dir(fixtures_dir, "demo_fixtures", "demo_fixtures")
+    if base_dir is None:
+        raise FileNotFoundError("Demo fixture directory 'demo_fixtures' not found.")
     report_path = base_dir / "sample_run.json"
     if not report_path.is_file():
         raise FileNotFoundError(f"Demo fixture not found: {report_path}")
@@ -105,8 +123,8 @@ def create_app(
     def get_diff(callee_id: str) -> dict[str, Any]:
         return _resolve_callee_diff(report, callee_id, diff_cache, repo_root)
 
-    dist_dir = frontend_dist_dir or (DEFAULT_PROJECT_ROOT / "frontend" / "dist")
-    if dist_dir.is_dir() and (dist_dir / "index.html").is_file():
+    dist_dir = _resolve_asset_dir(frontend_dist_dir, "frontend/dist", "frontend_dist")
+    if dist_dir is not None and dist_dir.is_dir() and (dist_dir / "index.html").is_file():
         app.mount("/", StaticFiles(directory=str(dist_dir), html=True), name="frontend")
     else:
 

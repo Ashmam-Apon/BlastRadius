@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import threading
 
 from blastradius.schemas import ContractHypothesis, SlicePair
 
@@ -13,10 +14,11 @@ def compute_cache_key(pair: SlicePair) -> str:
 
 
 class DiskCache:
-    """Persistent JSON cache for ContractHypothesis results under .blastradius_cache/."""
+    """Thread-safe persistent JSON cache for ContractHypothesis results under .blastradius_cache/."""
 
     def __init__(self, cache_dir: Path) -> None:
         self.cache_dir = cache_dir
+        self._lock = threading.Lock()
 
     def _entry_path(self, key: str) -> Path:
         return self.cache_dir / f"{key}.json"
@@ -28,7 +30,10 @@ class DiskCache:
         return ContractHypothesis.model_validate_json(path.read_text(encoding="utf-8"))
 
     def set(self, key: str, hypothesis: ContractHypothesis) -> Path:
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-        path = self._entry_path(key)
-        path.write_text(hypothesis.model_dump_json(indent=2), encoding="utf-8")
-        return path
+        with self._lock:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+            path = self._entry_path(key)
+            tmp_path = self.cache_dir / f".{key}.tmp"
+            tmp_path.write_text(hypothesis.model_dump_json(indent=2), encoding="utf-8")
+            tmp_path.replace(path)
+            return path
